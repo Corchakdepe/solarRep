@@ -1,0 +1,232 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: #020617;
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.7);
+  max-width: 420px;
+  width: 100%;
+}
+
+.card h1 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.card h2 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #9ca3af;
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tile {
+  background: #020617;
+  border-radius: 12px;
+  border: 1px solid #1f2937;
+  padding: 10px 12px;
+}
+
+.label {
+  font-size: 0.7rem;
+  color: #9ca3af;
+}
+
+.value {
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.small {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 12px;
+}
+button {
+  margin-top: 12px;
+  width: 100%;
+  padding: 8px 0;
+  border-radius: 999px;
+  border: none;
+  background: #22c55e;
+  color: #022c22;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  background: #16a34a;
+}
+
+.flow {
+  margin-top: 20px;
+}
+
+.flow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.grid-row {
+  margin-top: 16px;
+}
+
+.node {
+  min-width: 130px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #1f2937;
+  background: #020617;
+  text-align: left;
+}
+
+.node-title {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.node-value {
+  margin-top: 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.node-sub {
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+/* Node accent colors */
+.node.pv .node-title {
+  color: #22c55e;
+}
+.node.battery .node-title {
+  color: #eab308;
+}
+.node.house .node-title {
+  color: #38bdf8;
+}
+.node.grid .node-title {
+  color: #f97316;
+}
+
+/* Battery state */
+.node.battery.charging {
+  border-color: #22c55e;
+}
+.node.battery.discharging {
+  border-color: #f97316;
+}
+
+/* Arrows */
+.arrow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.arrow-line {
+  width: 32px;
+  height: 2px;
+  border-radius: 999px;
+  background: #1f2937;
+  transition: background 0.2s;
+}
+
+.arrow-line.active {
+  background: #22c55e;
+}
+
+.arrow-head {
+  font-size: 1rem;
+  color: #9ca3af;
+}
+.icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.icon-circle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.node-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.node-header-text .node-title {
+  margin: 0;
+}
+
+.node-header-text .node-subtitle {
+  font-size: 0.65rem;
+  color: #6b7280;
+}
+
+/* Colors per node */
+.node.pv .icon-circle {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+.node.battery .icon-circle {
+  background: rgba(234, 179, 8, 0.12);
+  color: #eab308;
+}
+.node.house .icon-circle {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+}
+.node.grid .icon-circle {
+  background: rgba(249, 115, 22, 0.12);
+  color: #f97316;
+}
+
+.node {
+  position: relative;
+  overflow: hidden;
+}
+
+.node::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.12), transparent 55%);
+  opacity: 0.5;
+  pointer-events: none;
+}
